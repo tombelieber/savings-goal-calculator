@@ -1,11 +1,43 @@
-<div align="center">
-  <img src="dist/icon.svg" alt="Savings Goal Calculator" width="76" />
-  <h1>存款目標計算器</h1>
-  <p><strong>Know what to save each month. Leave with a payday plan.</strong></p>
-  <p>A small savings planner that keeps your numbers in your browser.</p>
-  <p><a href="https://savings-goal-calculator-9eo.pages.dev/#start"><strong>Try the planner</strong></a> · <a href="https://savings-goal-calculator-9eo.pages.dev/offline.zip">Download offline</a> · <a href="README.zh-HK.md">廣東話</a></p>
-  <p>No signup · No financial-data uploads · MIT licensed</p>
-</div>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./docs/assets/logo-light.svg">
+    <img alt="Savings Goal Calculator (存款目標計算器)" src="./docs/assets/logo-dark.svg" width="430">
+  </picture>
+</p>
+
+<h3 align="center">Know what to save each month. Leave with a payday plan.</h3>
+<p align="center">存款目標計算器 &mdash; local-first, offline-ready savings &amp; cash-flow planner with zero signup and zero financial-data uploads.</p>
+
+<p align="center">
+  <a href="https://savings-goal-calculator-9eo.pages.dev/#start"><strong>Try the Planner</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="https://savings-goal-calculator-9eo.pages.dev/offline.zip"><strong>Offline ZIP</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#make-the-tradeoffs-visible"><strong>Features</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="#your-numbers-stay-with-you"><strong>Privacy</strong></a>
+  &nbsp;&bull;&nbsp;
+  <a href="README.zh-HK.md"><strong>廣東話</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/tombelieber/savings-goal-calculator/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/tombelieber/savings-goal-calculator?style=flat-square&color=059669&logo=github&logoColor=white&label=Stars"></a>
+  <a href="./PRIVACY.md"><img alt="100% Browser Local" src="https://img.shields.io/badge/Privacy-100%25%20Browser%20Local-10B981?style=flat-square"></a>
+  <a href="./sw.js"><img alt="Offline Ready PWA" src="https://img.shields.io/badge/Offline-Ready%20PWA-0F172A?style=flat-square"></a>
+  <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-E3B341?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <a href="https://savings-goal-calculator-9eo.pages.dev/#start"><img alt="Open Live Planner" src="https://img.shields.io/badge/Open%20Live%20Planner-059669?style=for-the-badge&logo=googlechrome&logoColor=white"></a>
+  <a href="https://x.com/Tangwingho"><img alt="Follow @Tangwingho on X" src="https://img.shields.io/badge/X%20%40Tangwingho-000000?style=for-the-badge&logo=x&logoColor=white"></a>
+  <a href="https://www.threads.com/&#64;tomtang3.ai"><img alt="Follow tomtang3.ai on Threads" src="https://img.shields.io/badge/Threads%20%40tomtang3.ai-101010?style=for-the-badge&logo=threads&logoColor=white"></a>
+</p>
+
+<p align="center">
+  &#11088; <em>Star this repo if you like personal finance tools that never upload your numbers to a server.</em>
+</p>
+
+---
 
 **“How much should I save each month?”** Set a target, add your income and spending,
 and see the monthly saving you need, what your budget allows, and the gap. A payday
@@ -92,4 +124,4 @@ welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Use **invented data** in
 issues, screenshots and pull requests. For security concerns, follow
 [SECURITY.md](SECURITY.md).
 
-Built by [Tom Tang](https://github.com/tombelieber). Licensed under [MIT](LICENSE).
+[MIT](./LICENSE) &mdash; Built by Tom Tang ([X `@Tangwingho`](https://x.com/Tangwingho) &middot; <a href="https://www.threads.com/&#64;tomtang3.ai">Threads <code>&#64;tomtang3.ai</code></a> &middot; [GitHub `@tombelieber`](https://github.com/tombelieber)).
