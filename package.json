@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "check": "python3 check_build.py && npm test",
     "build": "python3 build.py",
     "test": "node --test model.test.cjs payday.test.cjs share.test.cjs export.test.cjs app.test.cjs privacy.test.cjs"
   },
