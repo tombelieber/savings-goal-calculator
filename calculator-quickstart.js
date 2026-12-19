@@ -57,7 +57,8 @@
    if(full)for(const type of ['income','costs'])if(Q.detailError(snapshot,values,chosen,type))chosen[type+'Used']=false;
    applyPlan(Q.apply(snapshot,values,chosen,billMode));hasSavedPlan=true;showPlan(full?'full':'results');
    history.replaceState(null,'',location.pathname+(full?'#inputs':'#goal'));
-   $(full?'inputs-title':'goal-title').focus();
+   $(full?'inputs-title':'goal-title').focus({preventScroll:true});
+   if(typeof window!=='undefined'&&typeof window.scrollTo==='function')window.scrollTo({top:0,behavior:'instant'});
   }
   function advance(){
    if(step===steps.length-1){finish(false);return;}step++;

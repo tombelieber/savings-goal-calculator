@@ -4,3 +4,5 @@
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 /sw.js
   Cache-Control: no-cache
+/og-image.png
+  Cache-Control: public, max-age=86400

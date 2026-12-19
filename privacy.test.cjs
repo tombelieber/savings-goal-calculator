@@ -1,7 +1,7 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),crypto=require('node:crypto');
 function excludes(text,pattern,message='Forbidden content in checked file'){assert.equal(pattern.test(text),false,message);}
 test('deployment contains only the static app allowlist, no source archives or runtime data',()=>{
- assert.deepEqual(fs.readdirSync('dist').sort(),['_headers','icon.svg','index.html','manifest.webmanifest','offline.html','offline.zip','sw.js']);
+ assert.deepEqual(fs.readdirSync('dist').sort(),['_headers','apple-touch-icon.png','icon-192.png','icon-512.png','icon.svg','index.html','manifest.webmanifest','offline.html','offline.zip','og-image.png','sw.js']);
  const page=fs.readFileSync('dist/index.html','utf8');excludes(page,/source_document_id|profile_[a-f\d]|api[_-]?key|sendBeacon|XMLHttpRequest|WebSocket|https:\/\/.*analytics/i);
  excludes(page,/<script[^>]+src=/);excludes(page,/\.sqlite|data\/raw|source_storage_key|\/Users\//);
 });
@@ -28,7 +28,7 @@ test('repository files exclude financial exports, machine paths, credentials and
   assert.ok(!/^\.env(?:\.|$)/.test(path.basename(file))||path.basename(file)==='.env.example','Environment file: '+file);
   assert.ok(!/^(?:qa|data|statements|node_modules|\.wrangler|\.sites)\//.test(file),'Private/local directory: '+file);
   if(/\.zip$/i.test(file)){assert.equal(file,'dist/offline.zip','Unexpected archive: '+file);continue;}
-  if(/\.(?:png|jpe?g)$/i.test(file)){assert.ok(file.startsWith('docs/images/'),'Unexpected image location: '+file);continue;}
+  if(/\.(?:png|jpe?g)$/i.test(file)){assert.ok(file.startsWith('docs/images/')||/^(?:assets|dist)\/(?:og-image|icon-192|icon-512|apple-touch-icon)\.png$/.test(file),'Unexpected image location: '+file);continue;}
   const text=fs.readFileSync(file,'utf8');
   excludes(text,/\/Users\/[A-Za-z0-9_@.-]+\//,'Machine-specific path: '+file);
   excludes(text,secret,'Credential-like value: '+file);

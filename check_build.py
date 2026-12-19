@@ -11,6 +11,7 @@ with tempfile.TemporaryDirectory() as folder:
     for source in [*root.glob("calculator-*"), root / "build.py", root / "public-config.json", root / "sw.js"]:
         if source.is_file():
             shutil.copyfile(source, stage / source.name)
+    shutil.copytree(root / "assets", stage / "assets")
     subprocess.run([sys.executable, "build.py"], cwd=stage, check=True)
     built, published = stage / "dist", root / "dist"
     names = {file.name for directory in (built, published) for file in directory.iterdir()}

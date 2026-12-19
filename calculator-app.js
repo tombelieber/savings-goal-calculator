@@ -232,9 +232,9 @@ document.addEventListener('click',event=>{
  else if(button.id==='try-once'&&report)plan.onceNet=(G.cents(plan.onceNet)+report.onceNeeded)/100;
  else if(button.id==='try-monthly'&&report)plan.monthlyNet=(G.cents(plan.monthlyNet)+report.monthlyNeeded)/100;
  else if(button.id==='reset-plan')plan={monthlyNet:0,onceNet:0};
- else if(button.id==='add-insurance'){const row=C.add(state);if(row){mode='custom';render();$('insurance-name-'+row.id).focus();}return;}
+ else if(button.id==='add-insurance'){const row=C.add(state);if(row){mode='custom';render();if(!globalThis.PlannerPWA||PlannerPWA.isFinePointer())$('insurance-name-'+row.id).focus();}return;}
  else if(button.dataset.removeInsurance){delete ranges['insurance-'+button.dataset.removeInsurance];C.remove(state,button.dataset.removeInsurance);mode='custom';render();$('add-insurance').focus();return;}
- else if(button.id==='add-income'){const row=I.add(state);if(row){mode='custom';render();$('income-name-'+row.id).focus();}return;}
+ else if(button.id==='add-income'){const row=I.add(state);if(row){mode='custom';render();if(!globalThis.PlannerPWA||PlannerPWA.isFinePointer())$('income-name-'+row.id).focus();}return;}
  else if(button.dataset.removeIncome){const row=state.incomeItems.find(row=>row.id===button.dataset.removeIncome);if(!row)return;delete ranges[I.control(row).key];I.remove(state,row.id);mode='custom';render();$('add-income').focus();return;}
  else if(button.id==='add-oneoff'&&state.oneOffs.length<12){state.oneOffs.push({amount:0,month:state.endMonth});mode='custom';}
  else if(button.dataset.remove!==undefined){state.oneOffs.splice(Number(button.dataset.remove),1);$('oneoffs').replaceChildren();mode='custom';}
@@ -252,7 +252,7 @@ quickstart=PlannerQuickstart.create({
 function openShare(){
  try{
   const url=PlannerShare.url(state,plan,location.protocol==='file:'?PlannerConfig.publicUrl:location.origin+location.pathname);
-  $('share-link').value=url;$('share-panel').hidden=false;$('share-copy-status').textContent='';$('share-link').focus();$('share-link').select();
+  $('share-link').value=url;$('share-panel').hidden=false;$('share-copy-status').textContent='';if(!globalThis.PlannerPWA||PlannerPWA.isFinePointer()){$('share-link').focus();$('share-link').select();}
  }catch{$('share-import-note').textContent='填齊有效金額同月份，先可以分享計劃。';}
 }
 async function copyShare(){
